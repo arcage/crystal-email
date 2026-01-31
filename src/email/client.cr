@@ -104,7 +104,7 @@ class EMail::Client
   # Starts SMTP session.
   #
   # In the block, the default receiver will be `self`.
-  def start
+  def start(&)
     ready_to_send
     status_code, _ = smtp_responce("CONN")
     if status_code == "220" && smtp_helo && smtp_starttls && smtp_auth
@@ -228,7 +228,7 @@ class EMail::Client
     end
     status_message = status_messages.join(" / ")
     logging_message = "<-- #{command} #{status_code} #{status_message}"
-    case status_code[0]
+    case status_code[0]?
     when '4', '5'
       log_error(logging_message)
     else
